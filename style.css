@@ -1,0 +1,431 @@
+/* style.css - Wingsuit Flight Simulator UI */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  background: #000;
+  color: #fff;
+}
+
+#cesiumContainer {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* Hide Cesium default UI elements */
+.cesium-viewer-toolbar,
+.cesium-viewer-animationContainer,
+.cesium-viewer-timelineContainer,
+.cesium-viewer-bottom,
+.cesium-viewer-fullscreenContainer,
+.cesium-viewer-infoBoxContainer,
+.cesium-viewer-selectionIndicatorContainer,
+.cesium-credit-logoContainer,
+.cesium-credit-expand-link {
+  display: none !important;
+}
+
+/* ===== START SCREEN ===== */
+#start-screen {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0.7) 100%);
+  z-index: 100;
+}
+
+#start-screen h1 {
+  font-size: 3.5rem;
+  font-weight: 300;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 0 30px rgba(0, 150, 255, 0.5);
+}
+
+#start-screen .subtitle {
+  font-size: 1.1rem;
+  color: #aaa;
+  margin-bottom: 2rem;
+  letter-spacing: 0.1em;
+}
+
+#api-key-section {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+#api-key-section label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  color: #999;
+}
+
+#api-key-input,
+#cesium-token-input {
+  width: 350px;
+  padding: 0.6rem 1rem;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 4px;
+  color: #fff;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+#api-key-input:focus,
+#cesium-token-input:focus {
+  border-color: rgba(0, 150, 255, 0.5);
+}
+
+#api-key-input::placeholder,
+#cesium-token-input::placeholder {
+  color: #666;
+}
+
+.api-note {
+  font-size: 0.75rem;
+  color: #666;
+  margin-top: 0.4rem;
+}
+
+#start-btn {
+  padding: 0.8rem 3rem;
+  font-size: 1.2rem;
+  background: rgba(0, 150, 255, 0.2);
+  border: 1px solid rgba(0, 150, 255, 0.5);
+  color: #fff;
+  border-radius: 4px;
+  cursor: pointer;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  transition: all 0.3s;
+  margin-bottom: 2rem;
+}
+
+#start-btn:hover {
+  background: rgba(0, 150, 255, 0.4);
+  border-color: rgba(0, 150, 255, 0.8);
+}
+
+.controls-info {
+  font-size: 0.85rem;
+  color: #888;
+  text-align: center;
+  line-height: 1.8;
+}
+
+.controls-info kbd {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 3px;
+  font-family: monospace;
+  font-size: 0.85rem;
+  color: #ccc;
+}
+
+/* ===== COUNTDOWN ===== */
+#countdown {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 8rem;
+  font-weight: 100;
+  z-index: 90;
+  display: none;
+  text-shadow: 0 0 40px rgba(0, 150, 255, 0.8);
+  animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+  50% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.8; }
+}
+
+/* ===== HUD ===== */
+#hud {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 50;
+  display: none;
+}
+
+.hud-panel {
+  position: absolute;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
+  padding: 10px 14px;
+  backdrop-filter: blur(4px);
+}
+
+/* Left panel - Flight data */
+.hud-left {
+  left: 16px;
+  top: 16px;
+}
+
+.hud-item {
+  margin-bottom: 8px;
+  font-size: 0.85rem;
+}
+
+.hud-item:last-child {
+  margin-bottom: 0;
+}
+
+.hud-label {
+  color: #888;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.hud-value {
+  font-size: 1.4rem;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-unit {
+  font-size: 0.7rem;
+  color: #888;
+  margin-left: 2px;
+}
+
+/* Right panel - Score */
+.hud-right {
+  right: 16px;
+  top: 16px;
+  text-align: right;
+}
+
+/* Top center - Timer */
+.hud-top {
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  padding: 6px 20px;
+}
+
+.hud-timer {
+  font-size: 1.8rem;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.05em;
+}
+
+/* Bottom center - Wing spread */
+.hud-bottom {
+  bottom: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  text-align: center;
+}
+
+.wing-bar-container {
+  width: 100%;
+  height: 6px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.wing-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #00aaff, #00ff88);
+  border-radius: 3px;
+  transition: width 0.1s;
+}
+
+/* Compass */
+.hud-compass {
+  right: 16px;
+  bottom: 60px;
+}
+
+/* Next checkpoint info */
+.hud-next {
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  padding: 6px 16px;
+}
+
+/* Flash notification */
+#hud-flash {
+  position: absolute;
+  top: 35%;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  display: none;
+  transition: opacity 0.5s;
+  z-index: 60;
+}
+
+.flash-text {
+  font-size: 2rem;
+  font-weight: 300;
+  text-shadow: 0 0 20px rgba(0, 255, 100, 0.8);
+  color: #00ff66;
+  line-height: 1.4;
+}
+
+/* Parachute indicator */
+#hud-parachute {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 1.2rem;
+  color: #ffaa00;
+  background: rgba(0,0,0,0.6);
+  padding: 8px 20px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 170, 0, 0.4);
+  display: none;
+}
+
+/* Crosshair */
+#crosshair {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 20px; height: 20px;
+  z-index: 55;
+  pointer-events: none;
+}
+
+#crosshair::before, #crosshair::after {
+  content: '';
+  position: absolute;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+#crosshair::before {
+  width: 2px; height: 20px;
+  left: 9px; top: 0;
+}
+
+#crosshair::after {
+  width: 20px; height: 2px;
+  left: 0; top: 9px;
+}
+
+/* ===== RESULT SCREEN ===== */
+#result-screen {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 100;
+}
+
+#result-screen h2 {
+  font-size: 3rem;
+  font-weight: 300;
+  margin-bottom: 1rem;
+  letter-spacing: 0.2em;
+}
+
+#result-screen.crashed h2 {
+  color: #ff4444;
+  text-shadow: 0 0 30px rgba(255, 0, 0, 0.5);
+}
+
+#result-screen.success h2 {
+  color: #00ff66;
+  text-shadow: 0 0 30px rgba(0, 255, 100, 0.5);
+}
+
+.result-stats {
+  font-size: 1.2rem;
+  line-height: 2;
+  margin-bottom: 2rem;
+  text-align: center;
+  color: #ccc;
+}
+
+.result-stats .value {
+  font-size: 1.5rem;
+  color: #fff;
+  font-weight: 300;
+}
+
+#restart-btn {
+  padding: 0.8rem 3rem;
+  font-size: 1.2rem;
+  background: rgba(0, 150, 255, 0.2);
+  border: 1px solid rgba(0, 150, 255, 0.5);
+  color: #fff;
+  border-radius: 4px;
+  cursor: pointer;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  transition: all 0.3s;
+}
+
+#restart-btn:hover {
+  background: rgba(0, 150, 255, 0.4);
+}
+
+/* ===== LOADING ===== */
+#loading-overlay {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: #000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  flex-direction: column;
+}
+
+#loading-overlay .spinner {
+  width: 40px;
+  height: 40px;
+  border: 2px solid rgba(255,255,255,0.1);
+  border-top-color: #0096ff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 1rem;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+#loading-text {
+  color: #888;
+  font-size: 0.9rem;
+}

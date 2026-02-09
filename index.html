@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wingsuit Flight Simulator - Swiss Alps</title>
+
+  <!-- CesiumJS -->
+  <script src="https://cesium.com/downloads/cesiumjs/releases/1.119/Build/Cesium/Cesium.js"></script>
+  <link href="https://cesium.com/downloads/cesiumjs/releases/1.119/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Loading Overlay -->
+  <div id="loading-overlay">
+    <div class="spinner"></div>
+    <div id="loading-text">Loading...</div>
+  </div>
+
+  <!-- Cesium 3D Container -->
+  <div id="cesiumContainer"></div>
+
+  <!-- Start Screen -->
+  <div id="start-screen">
+    <h1>Wingsuit</h1>
+    <div class="subtitle">Swiss Alps Flight Simulator</div>
+
+    <div id="api-key-section">
+      <label for="api-key-input">Google Maps API Key (optional)</label>
+      <input type="text" id="api-key-input" placeholder="Enter API key for Photorealistic 3D Tiles...">
+      <div class="api-note">Enables Google Photorealistic 3D Tiles</div>
+      <br>
+      <label for="cesium-token-input">Cesium Ion Token (optional)</label>
+      <input type="text" id="cesium-token-input" placeholder="Enter Cesium Ion token for terrain...">
+      <div class="api-note">Get free token at <a href="https://ion.cesium.com" style="color:#6af" target="_blank">ion.cesium.com</a> — enables world terrain</div>
+    </div>
+
+    <button id="start-btn">Start Flight</button>
+
+    <div class="controls-info">
+      <kbd>Mouse</kbd> Look around &nbsp;|&nbsp;
+      <kbd>W</kbd> Tuck (faster) &nbsp;|&nbsp;
+      <kbd>S</kbd> Spread (slower)<br>
+      <kbd>A</kbd><kbd>D</kbd> Roll left/right &nbsp;|&nbsp;
+      <kbd>Space</kbd> Deploy parachute
+    </div>
+  </div>
+
+  <!-- Countdown -->
+  <div id="countdown"></div>
+
+  <!-- Crosshair -->
+  <div id="crosshair"></div>
+
+  <!-- HUD -->
+  <div id="hud">
+    <!-- Left panel: Flight data -->
+    <div class="hud-panel hud-left">
+      <div class="hud-item">
+        <div class="hud-label">Speed</div>
+        <div><span class="hud-value" id="hud-speed">0</span><span class="hud-unit">km/h</span></div>
+      </div>
+      <div class="hud-item">
+        <div class="hud-label">Altitude</div>
+        <div><span class="hud-value" id="hud-altitude">0</span><span class="hud-unit">m</span></div>
+      </div>
+      <div class="hud-item">
+        <div class="hud-label">V/S</div>
+        <div><span class="hud-value" id="hud-vspeed">0</span><span class="hud-unit">m/s</span></div>
+      </div>
+      <div class="hud-item">
+        <div class="hud-label">Wing</div>
+        <div class="wing-bar-container" id="hud-wing"></div>
+      </div>
+    </div>
+
+    <!-- Right panel: Score -->
+    <div class="hud-panel hud-right">
+      <div class="hud-item">
+        <div class="hud-label">Score</div>
+        <div><span class="hud-value" id="hud-score">0</span></div>
+      </div>
+      <div class="hud-item">
+        <div class="hud-label">Checkpoints</div>
+        <div><span class="hud-value" id="hud-checkpoints">0/10</span></div>
+      </div>
+    </div>
+
+    <!-- Top center: Timer -->
+    <div class="hud-panel hud-top">
+      <div class="hud-timer" id="hud-timer">0:00.0</div>
+    </div>
+
+    <!-- Bottom: Wing spread -->
+    <div class="hud-panel hud-bottom">
+      <div class="hud-label">Next Checkpoint</div>
+      <div class="hud-value" id="hud-next-cp" style="font-size:1rem">--</div>
+    </div>
+
+    <!-- Compass -->
+    <div class="hud-panel hud-compass">
+      <canvas id="compass-canvas" width="80" height="80"></canvas>
+    </div>
+
+    <!-- Flash notification -->
+    <div id="hud-flash"></div>
+
+    <!-- Parachute indicator -->
+    <div id="hud-parachute">PARACHUTE DEPLOYED</div>
+  </div>
+
+  <!-- Result Screen -->
+  <div id="result-screen">
+    <h2>RESULT</h2>
+    <div class="result-stats"></div>
+    <button id="restart-btn">Fly Again</button>
+  </div>
+
+  <!-- Game Scripts -->
+  <script src="physics.js"></script>
+  <script src="controls.js"></script>
+  <script src="checkpoints.js"></script>
+  <script src="hud.js"></script>
+  <script src="game.js"></script>
+
+</body>
+</html>
